@@ -26,25 +26,36 @@ public class TaskRepository : ITaskRepository
 
     public TaskItem? GetById(Guid id)
     {
-        // TODO: Implement
-        throw new NotImplementedException();
+        return _dataContext.Tasks.FirstOrDefault(t => t.Id == id);
     }
 
     public TaskItem Create(TaskItem task)
     {
-        // TODO: Implement
-        throw new NotImplementedException();
+        _dataContext.Tasks.Add(task);
+        return task;
     }
 
     public bool Update(Guid  id, TaskItem task)
     {
-        // TODO: Implement
-        throw new NotImplementedException();
+        var taskData = _dataContext.Tasks.FirstOrDefault(t => t.Id == id);
+        if (taskData == null)
+        {
+            return false;
+        }
+        taskData.IsCompleted = task.IsCompleted;
+        if(task.IsCompleted)
+        taskData.CompletedAt = DateTime.Now;
+        return true;
     }
 
     public bool Delete(Guid id)
     {
-        // TODO: Implement
-        return false;
+        var task = _dataContext.Tasks.FirstOrDefault(t => t.Id == id);
+        if (task == null)
+        {
+            return false; 
+        }
+        task.IsActive = false;
+        return true; 
     }
 }
